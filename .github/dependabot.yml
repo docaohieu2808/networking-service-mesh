@@ -1,14 +1,22 @@
+# Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
 version: 2
+multi-ecosystem-groups:
+  all-dependencies:
+    schedule:
+      interval: monthly
 updates:
-  - package-ecosystem: github-actions
-    directory: /
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker
-    directory: /nginx
-    schedule:
-      interval: weekly
-  - package-ecosystem: docker-compose
-    directory: /traefik
-    schedule:
-      interval: weekly
+- package-ecosystem: github-actions
+  directory: /
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker
+  directory: /nginx
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
+- package-ecosystem: docker-compose
+  directory: /traefik
+  patterns:
+  - '*'
+  multi-ecosystem-group: all-dependencies
