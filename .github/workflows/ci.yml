@@ -4,9 +4,6 @@ on:
   push:
     branches: [master]
   pull_request:
-  schedule:
-    # Weekly: image tags, Helm charts and the Traefik plugin catalog move even when this repo does not.
-    - cron: "17 3 * * 1"
   workflow_dispatch:
 
 permissions:
