@@ -1,22 +1,19 @@
 # Monthly, one pull request per repository for all ecosystems (keeps Actions minutes and noise low).
+# No docker-compose entry: Dependabot only reads compose files named like compose.yml or
+# docker-compose-<one-word>.yml, which the Traefik level files are not. Bump their image tags by hand.
 version: 2
 multi-ecosystem-groups:
   all-dependencies:
     schedule:
       interval: monthly
 updates:
-- package-ecosystem: github-actions
-  directory: /
-  patterns:
-  - '*'
-  multi-ecosystem-group: all-dependencies
-- package-ecosystem: docker
-  directory: /nginx
-  patterns:
-  - '*'
-  multi-ecosystem-group: all-dependencies
-- package-ecosystem: docker-compose
-  directory: /traefik
-  patterns:
-  - '*'
-  multi-ecosystem-group: all-dependencies
+  - package-ecosystem: github-actions
+    directory: /
+    patterns:
+      - '*'
+    multi-ecosystem-group: all-dependencies
+  - package-ecosystem: docker
+    directory: /nginx
+    patterns:
+      - '*'
+    multi-ecosystem-group: all-dependencies

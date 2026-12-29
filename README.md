@@ -143,7 +143,7 @@ helm install ztunnel istio/ztunnel -n istio-system --version 1.30.10 --wait
 
 Runs on push, pull request, `workflow_dispatch` and every Monday (images, charts and
 the Traefik plugin catalog change on their own). All actions are pinned to commit SHAs;
-Dependabot updates actions, the OpenResty Dockerfile and the Traefik compose images.
+Dependabot updates actions and the OpenResty Dockerfile; Traefik compose images are bumped by hand.
 
 | Job | What it proves |
 |-----|----------------|
