@@ -4,15 +4,15 @@
 #               installs plain defaults), mesh-wide config, extension
 #               providers, resource tuning, ambient mode.
 #
-# Versions: Istio 1.30.7. The Istio Helm repo has no stable 1.31.x chart yet
-# (checked 2026-10-26); 1.30 and 1.31 are both supported releases.
+# Versions: Istio 1.30.10 (checked 2026-12-29). Use 1.30.10 or newer: older 1.30
+# charts default to registry.istio.io/release, which Istio has deleted.
 #
 # Install (ambient data plane = ztunnel + istio-cni, no sidecars needed):
-#   helm repo add istio https://istio-release.storage.googleapis.com/charts && helm repo update
-#   helm install istio-base istio/base -n istio-system --create-namespace --version 1.30.7
-#   helm install istiod istio/istiod -n istio-system --version 1.30.7 -f l1-install-profile-minimal-demo-ambient-helm-values.yaml --wait
-#   helm install istio-cni istio/cni -n istio-system --version 1.30.7 --set profile=ambient --wait
-#   helm install ztunnel istio/ztunnel -n istio-system --version 1.30.7 --wait
+#   helm repo add istio https://blob.istio.io/istio-release/charts && helm repo update
+#   helm install istio-base istio/base -n istio-system --create-namespace --version 1.30.10
+#   helm install istiod istio/istiod -n istio-system --version 1.30.10 -f l1-install-profile-minimal-demo-ambient-helm-values.yaml --wait
+#   helm install istio-cni istio/cni -n istio-system --version 1.30.10 --set profile=ambient --wait
+#   helm install ztunnel istio/ztunnel -n istio-system --version 1.30.10 --wait
 # Then opt a namespace in:        kubectl label ns demo istio.io/dataplane-mode=ambient
 # L7 features need a waypoint:    istioctl waypoint apply -n demo --enroll-namespace
 # Sidecars still work side by side: kubectl label ns demo istio-injection=enabled

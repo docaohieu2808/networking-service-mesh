@@ -14,7 +14,9 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  ISTIO_VERSION: "1.30.7"
+  # Charts come from blob.istio.io: Istio removed its Google Cloud hosting on 2026-12-16. Stay on 1.30.10 or
+  # newer, earlier charts default to the deleted registry.istio.io images. Keep install-tools.sh in step.
+  ISTIO_VERSION: "1.30.10"
   CILIUM_VERSION: "1.20.4"
   LINKERD_CHART_VERSION: "2026.10.1"
   GATEWAY_API_VERSION: "v1.6.3"
@@ -122,7 +124,7 @@ jobs:
 
       - name: Helm values are real (no key silently ignored) and the charts render
         run: |
-          helm repo add istio https://istio-release.storage.googleapis.com/charts
+          helm repo add istio https://blob.istio.io/istio-release/charts
           helm repo add cilium https://helm.cilium.io/
           helm repo add linkerd-edge https://helm.linkerd.io/edge
           helm repo update
@@ -226,7 +228,7 @@ jobs:
 
       - name: Install Istio ambient with Helm (base, istiod with the l1 values, cni, ztunnel, ingress gateway)
         run: |
-          helm repo add istio https://istio-release.storage.googleapis.com/charts
+          helm repo add istio https://blob.istio.io/istio-release/charts
           helm repo update
           helm install istio-base istio/base -n istio-system --create-namespace --version "$ISTIO_VERSION" --wait
           # autoscaleMin/memory lowered for a one-node kind cluster; everything else is the file.

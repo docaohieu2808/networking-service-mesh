@@ -17,7 +17,7 @@ directory is one layer, each level adds one idea.
 | nginx | 1.31 (`nginx:1.31-alpine`) | OpenResty 1.31.1.1 for l-max |
 | Traefik | v3.7.16 | `traefik/whoami` v1.12.0 as the lab backend |
 | CoreDNS | 1.15.0 | |
-| Istio | 1.30.7 Helm charts, `istioctl` 1.30.7 | 1.31.x exists, but its Helm charts are not in the official repo yet |
+| Istio | 1.30.10 Helm charts, `istioctl` 1.30.10 | charts from `blob.istio.io`; older 1.30 charts point at deleted image registries (checked 2026-12-29) |
 | Linkerd | OSS **edge**: chart 2026.10.1 (`edge-26.10.1`) | see "Linkerd: edge vs stable" |
 | Cilium | 1.20.4 | |
 | Gateway API | v1.6.3 (Istio job), v1.1.1 bundle (Linkerd job) | |
@@ -131,12 +131,12 @@ The Kubernetes-based checks expect a cluster with the component already installe
 Quick start for Istio ambient (what l1 and CI do):
 
 ```bash
-helm repo add istio https://istio-release.storage.googleapis.com/charts && helm repo update
-helm install istio-base istio/base -n istio-system --create-namespace --version 1.30.7
-helm install istiod istio/istiod -n istio-system --version 1.30.7 \
+helm repo add istio https://blob.istio.io/istio-release/charts && helm repo update
+helm install istio-base istio/base -n istio-system --create-namespace --version 1.30.10
+helm install istiod istio/istiod -n istio-system --version 1.30.10 \
   -f istio/l1-install-profile-minimal-demo-ambient-helm-values.yaml --wait
-helm install istio-cni istio/cni -n istio-system --version 1.30.7 --set profile=ambient --wait
-helm install ztunnel istio/ztunnel -n istio-system --version 1.30.7 --wait
+helm install istio-cni istio/cni -n istio-system --version 1.30.10 --set profile=ambient --wait
+helm install ztunnel istio/ztunnel -n istio-system --version 1.30.10 --wait
 ```
 
 ## What CI checks (`.github/workflows/ci.yml`)

@@ -1,7 +1,7 @@
 # Istio L1c - Values for the standalone ingress gateway (Helm chart `istio/gateway`)
 # Gateways are installed apart from the control plane, in their own namespace
 # when you can, so they upgrade on their own schedule.
-#   helm install istio-ingressgateway istio/gateway -n istio-system --version 1.30.7 \
+#   helm install istio-ingressgateway istio/gateway -n istio-system --version 1.30.10 \
 #     -f l1c-ingress-gateway-helm-values.yaml
 # The label `istio: ingressgateway` is what the `selector` of the Gateway
 # resources in l3 matches. The pod's ServiceAccount is `istio-ingressgateway`
